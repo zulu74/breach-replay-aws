@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-policy-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install --break-system-packages -q moto boto3 pytest checkov
+
+      - name: Unit tests (82+ tests, no AWS account needed — moto mocks everything)
+        run: python -m pytest -q
+
+      - name: Terraform cross-reference check (vars/locals/resources/module wiring)
+        run: python scripts/check_terraform_refs.py
+
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: "1.8.5"
+
+      - name: tofu fmt -check
+        run: tofu fmt -recursive -check -diff terraform
+
+      - name: tofu validate (every module)
+        run: |
+          set -e
+          for d in terraform terraform/modules/*/; do
+            echo "== $d =="
+            (cd "$d" && tofu init -backend=false -input=false >/dev/null && tofu validate)
+          done
+
+      - name: Checkov policy-as-code gate
+        run: checkov --config-file .checkov.yaml -d terraform

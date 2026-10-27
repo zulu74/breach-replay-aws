@@ -1,0 +1,26 @@
+# Policy-as-code gate. CI fails on any finding not listed here, so every skip is a
+# decision on the record, with the reason next to it.
+framework:
+  - terraform
+quiet: true
+compact: true
+download-external-modules: false
+skip-check:
+  # --- Key policies: a KMS key policy MUST contain the account-root statement
+  #     ("kms:*" on "*"), otherwise IAM cannot manage the key at all.
+  - CKV_AWS_109
+  - CKV_AWS_111
+  - CKV_AWS_356
+  - CKV2_AWS_64            # protected_data key uses the default key policy (root delegation)
+  # --- Lambda hardening deliberately not applied to a sandbox lab:
+  - CKV_AWS_117            # VPC: these functions only call AWS APIs; a VPC would add NAT cost and no isolation benefit
+  - CKV_AWS_115            # reserved concurrency: new accounts have a floor of 10 unreserved, so reserving fails on apply
+  - CKV_AWS_272            # code signing: production extension (AWS Signer); documented in docs/LIMITATIONS.md
+  - CKV_AWS_116            # DLQ only applies to async invokes; the API function is invoked synchronously by API Gateway
+  # --- S3 / CloudTrail extras documented as production extensions:
+  - CKV_AWS_144            # cross-region replication: the KFC lesson says do this; not built (see docs/LIMITATIONS.md)
+  - CKV_AWS_18             # access logging: object-level access is already recorded by CloudTrail data events
+  - CKV2_AWS_62            # event notifications: detections run from CloudTrail via EventBridge instead
+  - CKV_AWS_252            # CloudTrail SNS: same reason
+  - CKV2_AWS_10            # CloudTrail -> CloudWatch Logs: detections use EventBridge; logs are in the versioned S3 bucket
+  - CKV2_AWS_3             # GuardDuty org-wide: single-account lab

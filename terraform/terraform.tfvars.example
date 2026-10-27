@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars and edit.
+
+# STRONGLY RECOMMENDED: apply refuses to run unless your credentials belong to this account.
+sandbox_account_id = "123456789012"
+
+alert_email = "you@example.com"
+
+# Leave empty for deterministic triage. To turn on AI triage:
+#   1. Bedrock console -> Model access -> enable a Claude model
+#   2. aws bedrock list-inference-profiles --region us-east-1
+#   3. paste the profile ID (e.g. us.anthropic.<model>) here
+bedrock_model_id = ""
+
+# Fresh sandbox account? Keep these true. Already have GuardDuty / Security Hub / Config? Set false and import.
+create_guardduty_detector = true
+enable_securityhub        = true
+enable_config             = true

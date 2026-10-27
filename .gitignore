@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+*.tfstate
+*.tfstate.*
+.build/
+.harness_state.json
+scorecard/results/*.json
