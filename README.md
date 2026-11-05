@@ -1,5 +1,11 @@
 # Breach Replay: AWS
 
+![CI](https://github.com/zulu74/breach-replay-aws/actions/workflows/ci.yml/badge.svg)
+![Tests](https://img.shields.io/badge/tests-112%20passing-brightgreen)
+![Checkov](https://img.shields.io/badge/checkov-256%2F256%20passed-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![IaC](https://img.shields.io/badge/IaC-OpenTofu-5C4EE5)
+
 **A cloud-security pipeline that detects and auto-contains the real attack patterns
 behind six documented breaches — Capital One, McDonald's/McHire, Microsoft (three
 separate 2023–2024 incidents) and Yum!/KFC — plus an AI-era pattern (LLMjacking), with
