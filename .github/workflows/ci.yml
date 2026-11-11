@@ -1,3 +1,4 @@
+
 name: ci
 
 on:
@@ -15,7 +16,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
-        run: pip install --break-system-packages -q moto boto3 pytest checkov
+        run: pip install --break-system-packages -q moto==5.2.4 boto3==1.35.49 pytest==9.1.1 checkov==3.3.30
 
       - name: Unit tests (82+ tests, no AWS account needed — moto mocks everything)
         run: python -m pytest -q
