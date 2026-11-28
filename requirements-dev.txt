@@ -1,0 +1,5 @@
+# Test and tooling dependencies, pinned to the versions CI uses.
+# Install with: pip install -r requirements-dev.txt
+moto==5.2.4
+boto3==1.35.49
+pytest==9.1.1
