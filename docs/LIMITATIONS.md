@@ -52,6 +52,23 @@ reality rather than deleting an item once it's inconvenient.
   (`guardduty_credential_exfil`) rather than attempting to actually exfiltrate
   credentials from a live EC2 instance.
 
+## Known gap: inline policies are not covered by the admin-grant SCP
+
+The responder needs `iam:PutUserPolicy` and `iam:PutRolePolicy` on every user and role
+in the account (except its own, the detector's and the break-glass roles, which are
+explicitly denied) because quarantining an identity *is* writing an inline deny-all
+policy to it. The `DenyGrantingAdministratorAccess` SCP only blocks attaching the
+`AdministratorAccess` **managed** policy (`iam:Attach*Policy`); it does not cover
+inline policies. So a compromised responder could in principle write an inline
+`Allow *` policy to another role.
+
+What limits that in practice: the responder's code path is deterministic and the AI can
+never choose or add an executed action (`src/responder/safety.py`); the playbooks only
+ever write deny-all policies; and the responder's own role cannot be edited by itself.
+What would close it fully: an SCP or permission boundary denying `iam:Put*Policy` with an
+`Allow` policy document containing `"Action": "*"`, or a permission boundary on the
+responder that restricts the policy documents it may write. Not built here.
+
 ## What "contained" means here
 
 Every containment action is a **narrow, reversible** policy change — an inline

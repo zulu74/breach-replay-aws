@@ -86,7 +86,9 @@ tofu apply
 eval "$(tofu output -raw harness_env)"
 cd ..
 
-# 5. Confirm the test suite passes, list what the harness can run, then run everything:
+# 5. Install the Python dependencies, confirm the test suite passes, list what the
+#    harness can run, then run everything:
+pip install -r requirements-dev.txt
 python -m pytest -q
 python -m harness.runner --list
 python -m harness.runner --all

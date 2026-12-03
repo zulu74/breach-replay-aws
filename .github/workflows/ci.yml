@@ -6,6 +6,16 @@ on:
   pull_request:
 
 jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # scan full history, not just the latest commit
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   test-and-policy-gate:
     runs-on: ubuntu-latest
     steps:
@@ -16,9 +26,9 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
-        run: pip install --break-system-packages -q moto==5.2.4 boto3==1.35.49 pytest==9.1.1 checkov==3.3.30
+        run: pip install --break-system-packages -q -r requirements-dev.txt checkov==3.3.30
 
-      - name: Unit tests (82+ tests, no AWS account needed — moto mocks everything)
+      - name: Unit tests (no AWS account needed — moto mocks everything)
         run: python -m pytest -q
 
       - name: Terraform cross-reference check (vars/locals/resources/module wiring)
