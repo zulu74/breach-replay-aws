@@ -19,7 +19,7 @@ CloudTrail / GuardDuty → EventBridge → detector Lambda → DynamoDB
                                + deterministic, reversible containment
 ```
 
-Built by James Zulu ([SentinelIT NextGen](https://sentinelitnextgen.co.za)) as a
+Built by James Zulu (SentinelIT NextGen) as a
 demonstration of applied cloud infrastructure security: Infrastructure as Code,
 detection engineering, policy-as-code, and an AI layer that is *provably* unable to make
 the system less safe.
