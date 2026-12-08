@@ -138,3 +138,15 @@ scripts/               Offline Terraform reference checker
   system can detect `X`" is a claim anyone can make. "My system detects the exact
   pattern that took down 300 KFC restaurants, and here's the timestamped run that proves
   it" is a different kind of claim.
+
+## Related projects
+
+| Repository | Focus |
+|---|---|
+| [secure-ingest-vault](https://github.com/zulu74/secure-ingest-vault) | Post-quantum hybrid encryption, sessions and WebAuthn passkeys |
+| [secure-cloud-landing-zone](https://github.com/zulu74/secure-cloud-landing-zone) | Terraform landing zone with merge-blocking security gates |
+| [breach-replay-aws](https://github.com/zulu74/breach-replay-aws) | Replaying documented cloud breaches to test detection and containment |
+| [sentinelit-nextgen-security](https://github.com/zulu74/sentinelit-nextgen-security) | Risk-based vulnerability triage (KEV + EPSS + CVSS) |
+| [nexus-workspace](https://github.com/zulu74/nexus-workspace) | Microservice workspace with tests and CI |
+
+Built by [James Zulu](https://github.com/zulu74).
